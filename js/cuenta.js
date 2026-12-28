@@ -1,6 +1,6 @@
 /* Aviso de mensualidad.
    - Aviso/gracia: banner SOLO para el dueño (se activa una vez con su link privado ?dueno=CLAVE).
-   - Suspendido: pantalla para todos ("sitio no disponible"); el dueño ve además el botón de pago.
+   - Suspendido: pantalla para todos ("sitio no disponible"); todos ven el aviso y el botón de pago para el administrador.
    Si la API no responde, no se muestra nada (nunca bloquea por error). */
 (function () {
   'use strict';
@@ -36,7 +36,7 @@
 
   function suspender(dueno) {
     var o = el('<div class="cuenta-lock" role="alertdialog" aria-modal="true"><div class="cuenta-lock__box"><p class="cuenta-lock__k">Sitio temporalmente no disponible</p><h1>Volvemos pronto</h1><p>Esta tienda está en pausa por un trámite administrativo. Vuelve a intentarlo en unas horas.</p>' +
-      (dueno ? '<p class="cuenta-lock__own"><b>Mensualidad pendiente.</b> Al registrarse el pago, el sitio se reactiva automáticamente.</p><a class="cuenta-btn" href="' + PAY + '" target="_blank" rel="noopener">Pagar mensualidad</a>' : '') + '</div></div>');
+      (dueno ? '<p class="cuenta-lock__own"><b>Mensualidad pendiente.</b> Al registrarse el pago, el sitio se reactiva automáticamente.</p>' : '<p class="cuenta-lock__own"><b>¿Eres el administrador de este sitio?</b> La mensualidad de la página está pendiente. Al registrarse el pago, el sitio se reactiva automáticamente.</p>') + '<a class="cuenta-btn" href="' + PAY + '" target="_blank" rel="noopener">Pagar mensualidad</a>' + '</div></div>');
     document.documentElement.classList.add('cuenta-locked');
     document.body.appendChild(o);
   }
